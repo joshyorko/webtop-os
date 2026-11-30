@@ -133,6 +133,19 @@ user in Bash. Leave out either resource to enable only the other.
 
 ## Audio and desktop updates
 
+AppImages whose runtime supports `APPIMAGE_EXTRACT_AND_RUN` run in extraction
+mode throughout the container, including desktop launchers and terminal installs.
+This avoids requiring `/dev/fuse`, mount capabilities, or privileged containers.
+The image environment supplies the default and desktop startup reasserts it after
+Omarchy environment setup, without rewriting application launchers or persisted
+profiles. Existing `/config` homes receive it when recreated with the updated
+image; restart the desktop session to refresh inherited environment variables.
+Reinstalls and updates using a compatible runtime inherit the same behavior.
+Older runtimes that do not support this variable need their vendor's extraction
+instructions. Extraction uses temporary disk space; do not remove an extracted
+runtime directory while its application is running. Application sandbox policy
+is unchanged.
+
 The desktop and Selkies share the PipeWire graph under `/run/webtop/desktop`.
 See the container log for audio service diagnostics. Set
 `SELKIES_MICROPHONE_ENABLED=true` to make microphone forwarding available in

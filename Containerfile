@@ -207,6 +207,7 @@ RUN \
 
 # Cloud-native unprivileged runtime defaults placed after heavy package layers.
 ENV TITLE="Omarchy Quattro RS" \
+    APPIMAGE_EXTRACT_AND_RUN=1 \
     PIXELFLUX_WAYLAND=true \
     OMARCHY_PATH=/usr/share/omarchy \
     OMARCHY_MODE=1920x1080@60 \
