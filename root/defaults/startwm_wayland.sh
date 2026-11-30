@@ -34,6 +34,10 @@ done
 export PATH="$_clean_path"
 unset _clean_path _path_parts _p
 
+# AppImage runtimes must not depend on FUSE mounts in the unprivileged container.
+# Reassert after upstream environment setup, including for persisted profiles.
+export APPIMAGE_EXTRACT_AND_RUN=1
+
 export XDG_CURRENT_DESKTOP=Hyprland
 export XDG_SESSION_DESKTOP=Hyprland
 export XDG_SESSION_TYPE=wayland

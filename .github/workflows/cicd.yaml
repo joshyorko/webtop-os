@@ -27,6 +27,9 @@ jobs:
       - name: Test extension seeding
         run: bash tests/test-webtop-extensions.sh
 
+      - name: Test AppImage environment inheritance
+        run: python3 tests/test-appimage-environment.py
+
       - name: Test profile ownership migration
         run: sudo bash tests/test-profile-ownership.sh
 
