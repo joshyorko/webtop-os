@@ -1,11 +1,10 @@
 # syntax=docker/dockerfile:1
 FROM ghcr.io/linuxserver/baseimage-selkies:arch@sha256:b8195fe16b7caa71d1fa9650252bee2cbef86028bd0d762e715b5b31c4e43586
 
-ARG OMARCHY_VERSION=4.5.0
-ARG OMARCHY_CHANNEL=stable
+ARG OMARCHY_VERSION=4.6.3
 
-LABEL org.opencontainers.image.title="Omarchy Quattro RS Webtop" \
-      org.opencontainers.image.description="Modern Omarchy 4.5 (Quattro RS) Arch + Hyprland + Quickshell desktop on Selkies Wayland" \
+LABEL org.opencontainers.image.title="Omarchy Webtop" \
+      org.opencontainers.image.description="Omarchy ${OMARCHY_VERSION} Arch + Hyprland + Quickshell desktop on Selkies Wayland" \
       org.opencontainers.image.version="${OMARCHY_VERSION}" \
       org.opencontainers.image.source="https://github.com/joshyorko/webtop-os"
 
@@ -77,8 +76,14 @@ RUN \
     nautilus \
     nautilus-python \
     sushi \
-    evince \
-    imv \
+    folio \
+    papers \
+    omaview \
+    omacut \
+    flowtunes \
+    fantasi \
+    plain \
+    qtengine \
     imagemagick \
     mpv \
     mpv-mpris \
@@ -148,6 +153,12 @@ RUN \
     gdb \
     postgresql-libs \
     "$@" && \
+  for package in omarchy omarchy-settings; do \
+    installed=$(pacman -Q "$package") || exit 1; \
+    if [ "${installed%-*}" != "$package $OMARCHY_VERSION" ]; then \
+      echo "Expected $package $OMARCHY_VERSION, got $installed" >&2; exit 1; \
+    fi; \
+  done && \
   echo "**** apply Omarchy container-safe system tweaks ****" && \
   if [ -f /usr/share/omarchy/install/config/theme-system.sh ]; then \
     bash /usr/share/omarchy/install/config/theme-system.sh; \
@@ -206,7 +217,7 @@ RUN \
   chmod 0644 /defaults/omarchy-profile.version
 
 # Cloud-native unprivileged runtime defaults placed after heavy package layers.
-ENV TITLE="Omarchy Quattro RS" \
+ENV TITLE="Omarchy ${OMARCHY_VERSION}" \
     APPIMAGE_EXTRACT_AND_RUN=1 \
     PIXELFLUX_WAYLAND=true \
     OMARCHY_PATH=/usr/share/omarchy \

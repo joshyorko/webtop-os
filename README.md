@@ -1,15 +1,29 @@
-# Omarchy 4.5 (Quattro RS) Cloud-Native Webtop
+# Omarchy 4.6.3 Cloud-Native Webtop
 
-A cloud-native, unprivileged OCI container image running **[Omarchy 4.5 ("Quattro RS")](https://github.com/omacom/omarchy)** natively on **LinuxServer's Arch + Selkies Wayland** base layer (`ghcr.io/linuxserver/baseimage-selkies:arch`), defined with a standard `Containerfile` and `compose.yaml`.
+A cloud-native, unprivileged OCI container image running **[Omarchy 4.6.3](https://github.com/omacom/omarchy/releases/tag/v4.6.3)** natively on **LinuxServer's Arch + Selkies Wayland** base layer (`ghcr.io/linuxserver/baseimage-selkies:arch`), defined with a standard `Containerfile` and `compose.yaml`.
 
 ## Architecture & Prior Art
 
-- **Upstream Omarchy 4.5.0 (Quattro RS)**: Installed directly from Omarchy's official signed repository (`https://pkgs.omarchy.org/stable/$arch`) paired with Omarchy's synchronized Arch mirror (`https://stable-mirror.omarchy.org`), including **Hyprland**, **Quickshell (`omarchy-shell`)**, **OWE**, **Nautilus**, **Foot**, **Neovim (`omarchy-nvim`)**, **Omarchy Chromium**, **Aether**, **Hype**, **Monologue**, **Signed**, and **Disktree**.
+- **Upstream Omarchy 4.6.3**: Installed directly from Omarchy's official signed repository (`https://pkgs.omarchy.org/stable/$arch`) paired with Omarchy's synchronized Arch mirror (`https://stable-mirror.omarchy.org`), including **Hyprland**, **Quickshell (`omarchy-shell`)**, **OWE**, **Folio**, **Nautilus**, **Omaview**, **Omacut**, **FlowTunes**, **Foot**, **Neovim (`omarchy-nvim`)**, **Omarchy Chromium**, **Aether**, **Hype**, **Monologue**, **Signed**, and **Disktree**.
 - **Base OS Layer (`ghcr.io/linuxserver/baseimage-selkies:arch`)**: Native Arch Linux with Selkies WebRTC/WebCodecs streaming, Pixelflux headless Smithay Wayland server (`PIXELFLUX_WAYLAND=true`), Pcmflux audio, and `s6-overlay`.
 - **Clean Separate Profile Template (`/defaults/omarchy-profile`)**: Follows Kasm-style image separation by baking a pinned, credential-free Omarchy default profile outside `/config`. On boot, `omarchy-init-home` runs strictly as desktop user `abc`, fills only missing defaults into `/config`, safely retries if an earlier boot was interrupted, and never overwrites persisted user themes or configs.
 - **Unprivileged Cloud-Native Runtime**: Runs unprivileged (no `privileged: true`, no KVM/QEMU VM overhead unlike `overthinkinglabs/domarchy`, no vendor-specific NVIDIA compose forks) using standard Linux `/dev/dri` DRM render nodes (host GPU, `virtio-gpu`, or kernel `modprobe vkms` on GPU-less Linux VMs), which Aquamarine (`CGBMAllocator` + `zwp_linux_dmabuf_v1`) requires for nested Hyprland.
 - **Pre-installed Developer & Automation Tools**: Includes `action-server` (latest release from [`joshyorko/actions`](https://github.com/joshyorko/actions)), `rcc` (latest release from [`joshyorko/rcc`](https://github.com/joshyorko/rcc)), `mise`, `lazygit`, `lazydocker`, `github-cli`, `aws-cli-v2`, `ansible`, `minio-client`, `neovim`, `tmux`, `ripgrep`, `fd`, `fzf`, and `zoxide`.
 - **Container Shims (`/usr/local/bin`)**: Lightweight `systemd-cat`, `uwsm-app`, and `systemd-run` shims allow Omarchy's upstream scripts to run seamlessly under `s6-overlay` without PID 1 systemd, alongside `wrapped-chromium` for container-safe Wayland Ozone launching.
+
+## Release verification
+
+The previous 4.5.0 build from `7a8cb88` is available as
+`ghcr.io/joshyorko/webtop-os@sha256:946ca2d77ca9cc67b686c00341d707d4946109838b810dc0b427a73fb9495c39`.
+The build checks both `omarchy` and `omarchy-settings` against `OMARCHY_VERSION`
+in the Containerfile. When stable advances, update that version and review
+the desktop packages before rebuilding. Arch dependencies still roll forward.
+CI uses the same version for the release tag and OCI label. Only main publishes.
+
+To test a local build without exposing ports or using an existing profile, run
+`bash tests/test-image.sh omarchy-quattro:latest`. Set `CONTAINER_ENGINE=podman`
+for a rootless Podman build. This checks package versions and profile setup.
+A graphical session also requires a DRM device.
 
 ## Quick Start
 
