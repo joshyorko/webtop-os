@@ -22,7 +22,8 @@ CI uses the same version for the release tag and OCI label. Only main publishes.
 
 To test a local build without exposing ports or using an existing profile, run
 `bash tests/test-image.sh omarchy-quattro:latest`. Set `CONTAINER_ENGINE=podman`
-for a rootless Podman build. This checks package versions and profile setup.
+to test a rootless Podman build. Use `podman build --format=docker` to retain
+the image health check. The test checks package versions and profile setup.
 A graphical session also requires a DRM device.
 
 ## Quick Start
