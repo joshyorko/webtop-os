@@ -20,6 +20,11 @@ for file in "$first_run/enable-user-units.sh" "$first_run/wifi.sh" \
   fi
 done
 
+# Selkies ships FancyIndex compiled for its original nginx. The Arch upgrade
+# can change the module ABI. Webtop serves no FancyIndex directory listings.
+rm -f /etc/nginx/modules.d/fancy.conf
+nginx -t
+
 # Keep LinuxServer's init and replace only its persistent socket paths.
 selkies_init=/etc/s6-overlay/s6-rc.d/init-selkies-config/run
 python3 - "$selkies_init" /etc/s6-overlay/s6-rc.d/init-adduser/run <<'PYTHON'

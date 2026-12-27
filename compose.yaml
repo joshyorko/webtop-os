@@ -13,7 +13,7 @@ services:
       - WEBTOP_GIT_EMAIL=${WEBTOP_GIT_EMAIL:-joshyorko@users.noreply.github.com}
       - TZ=${TZ:-America/New_York}
       - SUBFOLDER=${SUBFOLDER:-/}
-      - TITLE=${TITLE:-Omarchy Quattro RS}
+      - TITLE=${TITLE:-Omarchy 4.6.3}
       - PIXELFLUX_WAYLAND=true
       - OMARCHY_MODE=${OMARCHY_MODE:-1920x1080@60}
       - OMARCHY_SCALE=${OMARCHY_SCALE:-1}

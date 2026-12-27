@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start Omarchy 4.5 (Quattro RS) Hyprland + Quickshell nested on Selkies/Pixelflux Wayland.
+# Start Omarchy Hyprland + Quickshell nested on Selkies/Pixelflux Wayland.
 
 ulimit -c 0
 setterm blank 0 2>/dev/null || true
